@@ -9,9 +9,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.EnumValues" Version="11.0.72" PrivateAssets="all" />
-        <PackageReference Include="Soenneker.Tests.Unit" Version="11.0.1488" />
-        <PackageReference Include="TUnit" Version="1.91.2" />
+        <PackageReference Include="Soenneker.Gen.EnumValues" Version="11.0.73" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Tests.Unit" Version="11.0.1491" />
+        <PackageReference Include="TUnit" Version="1.92.1" />
     </ItemGroup>
 
     <ItemGroup>
