@@ -7,8 +7,7 @@ namespace Soenneker.Cosmos.Linq;
 /// <summary>Configures trusted null comparisons for Cosmos expression rewriting.</summary>
 public static class CosmosNullSemantics
 {
-    private static readonly ConcurrentDictionary<Type, byte> _nullComparableTypes = new();
-    private static readonly ConcurrentDictionary<Type, bool> _enumValueTypes = new();
+    private static readonly ConcurrentDictionary<Type, bool> _nullComparableTypes = new();
 
     /// <summary>
     /// Allows null comparisons using equality operators declared by <typeparamref name="T"/> to be rewritten.
@@ -24,11 +23,13 @@ public static class CosmosNullSemantics
     /// </remarks>
     public static void RegisterNullComparableType<T>() where T : class
     {
-        _nullComparableTypes.TryAdd(typeof(T), 0);
+        _nullComparableTypes[typeof(T)] = true;
     }
 
-    internal static bool IsNullComparable(Type type) => _nullComparableTypes.ContainsKey(type) ||
-                                                       _enumValueTypes.GetOrAdd(type, static candidate => IsEnumValue(candidate));
+    internal static bool IsNullComparable(Type type) =>
+        _nullComparableTypes.TryGetValue(type, out bool comparable)
+            ? comparable
+            : _nullComparableTypes.GetOrAdd(type, static candidate => IsEnumValue(candidate));
 
     private static bool IsEnumValue(Type type)
     {
